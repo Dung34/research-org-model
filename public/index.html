@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Org structure simulator</title>
+    <title>B2B Partnership Analyzer</title>
     <style>
       :root {
         --bg: #f1f5f9;
@@ -22,36 +22,24 @@
         color: var(--text);
         background: var(--bg);
       }
-      * {
-        box-sizing: border-box;
-      }
+      * { box-sizing: border-box; }
       body {
         margin: 0;
         padding: 1.25rem clamp(1rem, 3vw, 2rem) 3rem;
-        max-width: 1200px;
+        max-width: 1100px;
         margin-inline: auto;
       }
-      header {
-        margin-bottom: 1.5rem;
-      }
+      header { margin-bottom: 1.5rem; }
       header h1 {
         font-size: clamp(1.25rem, 2.5vw, 1.5rem);
         font-weight: 700;
         margin: 0 0 0.35rem;
-        letter-spacing: -0.02em;
       }
-      header p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-      .layout {
-        display: grid;
-        gap: 1.5rem;
-      }
-      @media (min-width: 900px) {
+      header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+      .layout { display: grid; gap: 1.5rem; }
+      @media (min-width: 960px) {
         .layout {
-          grid-template-columns: minmax(280px, 380px) 1fr;
+          grid-template-columns: minmax(300px, 400px) 1fr;
           align-items: start;
         }
       }
@@ -70,18 +58,19 @@
         margin: 0 0 0.85rem;
         font-weight: 600;
       }
+      .panel h3 {
+        font-size: 0.85rem;
+        margin: 1rem 0 0.5rem;
+        color: #0369a1;
+      }
+      .panel h3:first-of-type { margin-top: 0; }
       label {
         display: block;
         font-weight: 600;
         margin-top: 0.65rem;
         font-size: 0.8rem;
       }
-      label:first-of-type {
-        margin-top: 0;
-      }
-      input,
-      textarea,
-      select {
+      input, textarea {
         width: 100%;
         margin-top: 0.25rem;
         padding: 0.5rem 0.65rem;
@@ -90,55 +79,72 @@
         font: inherit;
         background: #fafafa;
       }
-      textarea {
-        min-height: 3.5rem;
-        resize: vertical;
-      }
-      .row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.65rem;
-      }
-      @media (max-width: 520px) {
-        .row {
-          grid-template-columns: 1fr;
-        }
-      }
-      .hint {
-        font-size: 0.78rem;
-        margin: 0.65rem 0 0;
-        line-height: 1.4;
-      }
-      .hint.muted {
-        color: var(--muted);
-        font-weight: 400;
-      }
-      .muted {
-        color: var(--muted);
-      }
+      textarea { min-height: 3rem; resize: vertical; }
       button.primary {
         margin-top: 1rem;
         width: 100%;
         padding: 0.65rem 1rem;
         font-weight: 600;
-        font-size: 0.95rem;
         border: none;
         border-radius: 8px;
         background: var(--accent);
         color: #fff;
         cursor: pointer;
       }
-      button.primary:disabled {
-        opacity: 0.55;
-        cursor: not-allowed;
+      button.primary:disabled { opacity: 0.55; cursor: not-allowed; }
+      .alert {
+        border-radius: var(--radius);
+        padding: 0.85rem 1rem;
+        font-size: 0.9rem;
       }
-      .export-bar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.65rem 1rem;
-        margin-bottom: 0.25rem;
+      .alert.error { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+      .alert.loading { background: var(--accent-soft); color: #0369a1; border: 1px solid #bae6fd; }
+      .hidden { display: none !important; }
+      .results-stack { display: flex; flex-direction: column; gap: 1rem; }
+      .summary-box {
+        font-size: 0.95rem;
+        line-height: 1.55;
+        white-space: pre-wrap;
+        padding: 0.75rem;
+        background: #f8fafc;
+        border-radius: 8px;
+        border: 1px solid var(--border);
       }
+      .opp-card {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem;
+        margin-bottom: 1rem;
+        background: #fafbfc;
+      }
+      .opp-card h3 { margin: 0 0 0.5rem; font-size: 1.05rem; color: #0f172a; }
+      .opp-meta { font-size: 0.88rem; margin: 0.35rem 0; color: #334155; }
+      .opp-meta strong { color: #0f172a; }
+      .sub-h { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0.85rem 0 0.35rem; font-weight: 600; }
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.82rem;
+        margin: 0.35rem 0 0.5rem;
+      }
+      .data-table th, .data-table td {
+        border: 1px solid var(--border);
+        padding: 0.4rem 0.55rem;
+        text-align: left;
+      }
+      .data-table th { background: #f1f5f9; font-weight: 600; }
+      ul.compact { margin: 0.25rem 0; padding-left: 1.2rem; font-size: 0.88rem; }
+      ul.compact li { margin: 0.25rem 0; }
+      .badge {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 0.15rem 0.45rem;
+        border-radius: 4px;
+        background: var(--accent-soft);
+        color: #075985;
+      }
+      .export-bar { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; margin-bottom: 0.5rem; }
       button.btn-export {
         padding: 0.5rem 1rem;
         font-weight: 600;
@@ -149,349 +155,14 @@
         color: #0369a1;
         cursor: pointer;
       }
-      button.btn-export:hover:not(:disabled) {
-        background: var(--accent-soft);
-      }
-      button.btn-export:disabled {
-        opacity: 0.55;
-        cursor: wait;
-      }
-      .export-status {
-        font-size: 0.78rem;
-      }
-      .pdf-cover-meta {
-        font-size: 0.8rem;
-        color: var(--muted);
-        margin: 0 0 0.75rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 1px solid var(--border);
-      }
-      body.exporting-pdf .pdf-skip {
-        display: none !important;
-      }
-      body.exporting-pdf #org-map-panel {
-        display: none !important;
-      }
-      body.exporting-pdf #org-cards-panel {
-        display: block !important;
-      }
-      body.exporting-pdf details.play-legend {
-        display: block !important;
-      }
-      body.exporting-pdf details.play-legend[open] summary ~ * {
-        display: block;
-      }
-      body.exporting-pdf .panel {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-      .results-stack {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-      }
-      .hidden {
-        display: none !important;
-      }
-      .alert {
-        border-radius: var(--radius);
-        padding: 0.85rem 1rem;
-        font-size: 0.9rem;
-      }
-      .alert.error {
-        background: var(--danger-bg);
-        color: var(--danger);
-        border: 1px solid #fecaca;
-      }
-      .alert.loading {
-        background: var(--accent-soft);
-        color: #0369a1;
-        border: 1px solid #bae6fd;
-      }
-      .overview-hero {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 0.75rem;
-      }
-      .overview-hero .name {
-        font-size: 1.35rem;
-        font-weight: 700;
-        margin: 0;
-        letter-spacing: -0.02em;
-      }
-      .overview-hero .domain {
-        margin: 0.15rem 0 0;
-        font-size: 0.9rem;
-        color: var(--muted);
-      }
-      .badges {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-      }
-      .badge {
-        font-size: 0.72rem;
-        font-weight: 600;
-        padding: 0.25rem 0.55rem;
-        border-radius: 999px;
-        background: var(--accent-soft);
-        color: #075985;
-        border: 1px solid #bae6fd;
-      }
-      .badge.neutral {
-        background: #f1f5f9;
-        color: #475569;
-        border-color: var(--border);
-      }
-      .org-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-        gap: 0.75rem;
-      }
-      .org-toolbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.5rem 0.75rem;
-        margin-bottom: 0.85rem;
-      }
-      .org-toolbar-label {
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: var(--muted);
-      }
-      .segment {
-        display: inline-flex;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        overflow: hidden;
-        background: #f8fafc;
-      }
-      .segment .seg {
-        font: inherit;
-        font-size: 0.8rem;
-        font-weight: 600;
-        padding: 0.35rem 0.75rem;
-        border: none;
-        background: transparent;
-        color: var(--muted);
-        cursor: pointer;
-      }
-      .segment .seg.active {
-        background: var(--accent);
-        color: #fff;
-      }
-      .org-map-scroll {
-        overflow: auto;
-        max-height: min(70vh, 560px);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        background: linear-gradient(#f8fafc 1px, transparent 1px),
-          linear-gradient(90deg, #f8fafc 1px, transparent 1px);
-        background-size: 20px 20px;
-        background-color: #fff;
-      }
-      .org-map-scroll svg {
-        display: block;
-        min-width: 100%;
-      }
-      .map-legend {
-        margin: 0.5rem 0 0;
-        font-size: 0.75rem;
-        color: var(--muted);
-      }
-      .org-tree {
-        display: flex;
-        flex-direction: column;
-        gap: 1.15rem;
-      }
-      .division-block {
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 0.85rem 1rem;
-        background: #fafbfc;
-      }
-      .division-head h3 {
-        margin: 0 0 0.3rem;
-        font-size: 1.02rem;
-        font-weight: 700;
-        color: #0f172a;
-      }
-      .division-sum {
-        margin: 0 0 0.65rem;
-        font-size: 0.82rem;
-        color: var(--muted);
-        line-height: 1.4;
-      }
-      .segment-block {
-        margin-top: 0.75rem;
-        padding: 0.65rem 0.75rem;
-        border-radius: 9px;
-        background: #fff;
-        border: 1px dashed #bae6fd;
-      }
-      .segment-block:first-of-type {
-        margin-top: 0.35rem;
-      }
-      .segment-block h4 {
-        margin: 0 0 0.35rem;
-        font-size: 0.86rem;
-        font-weight: 700;
-        color: #0369a1;
-      }
-      .segment-sum {
-        margin: 0 0 0.5rem;
-        font-size: 0.78rem;
-        color: var(--muted);
-      }
-      .segment-roles {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-        gap: 0.55rem;
-      }
-      .role-card {
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 0.85rem 0.95rem;
-        background: #fafbfc;
-      }
-      .role-card .role {
-        font-weight: 700;
-        font-size: 0.95rem;
-        margin: 0 0 0.2rem;
-      }
-      .role-card .dept {
-        font-size: 0.8rem;
-        color: var(--muted);
-        margin: 0 0 0.5rem;
-      }
-      .role-card .power {
-        display: inline-block;
-        font-size: 0.7rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #0c4a6e;
-        background: #e0f2fe;
-        padding: 0.2rem 0.45rem;
-        border-radius: 4px;
-        margin-bottom: 0.45rem;
-      }
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.35rem;
-        margin-top: 0.35rem;
-      }
-      .chip {
-        font-size: 0.72rem;
-        padding: 0.2rem 0.45rem;
-        border-radius: 6px;
-        background: #fff;
-        border: 1px solid var(--border);
-        color: #334155;
-      }
-      .play-legend {
-        margin: 0 0 0.75rem;
-        padding: 0.5rem 0.65rem;
-        font-size: 0.75rem;
-        border-radius: 8px;
-        background: #f8fafc;
-        border: 1px solid var(--border);
-      }
-      .play-legend summary {
-        cursor: pointer;
-        font-weight: 600;
-        color: #334155;
-      }
-      .play-legend ul {
-        margin: 0.4rem 0 0;
-        padding-left: 1.1rem;
-        color: var(--muted);
-        line-height: 1.45;
-      }
-      .concern-list {
-        list-style: none;
-        margin: 0.45rem 0 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 0.45rem;
-      }
-      .concern-item {
-        border-radius: 8px;
-        padding: 0.45rem 0.55rem;
-        background: #fff;
-        border: 1px solid #e2e8f0;
-      }
-      .concern-item.legacy {
-        border-style: dashed;
-      }
-      .concern-meta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.35rem;
-        margin-bottom: 0.25rem;
-      }
-      .concern-cat {
-        font-size: 0.65rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #0369a1;
-        background: #e0f2fe;
-        padding: 0.12rem 0.4rem;
-        border-radius: 4px;
-      }
-      .concern-impact {
-        font-size: 0.62rem;
-        font-weight: 700;
-        padding: 0.1rem 0.35rem;
-        border-radius: 4px;
-        text-transform: uppercase;
-      }
-      .concern-impact.impact-high {
-        background: #f0fdf4;
-        color: #15803d;
-      }
-      .concern-impact.impact-med {
+      .questions-box {
         background: #fffbeb;
-        color: #b45309;
+        border: 1px solid #fde68a;
+        border-radius: 8px;
+        padding: 0.65rem 0.85rem;
+        font-size: 0.88rem;
       }
-      .concern-impact.impact-low {
-        background: #f1f5f9;
-        color: #64748b;
-      }
-      .concern-text {
-        margin: 0;
-        font-size: 0.78rem;
-        line-height: 1.45;
-        color: #1e293b;
-      }
-      .concern-empty {
-        margin: 0.35rem 0 0;
-        font-size: 0.75rem;
-      }
-      .concern-block-title {
-        font-size: 0.68rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: var(--muted);
-        margin: 0.35rem 0 0;
-      }
-      details.raw {
-        margin-top: 0.25rem;
-      }
-      details.raw summary {
-        cursor: pointer;
-        font-size: 0.8rem;
-        color: var(--muted);
-        font-weight: 600;
-      }
+      details.raw summary { cursor: pointer; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
       details.raw pre {
         margin: 0.5rem 0 0;
         padding: 0.75rem;
@@ -502,122 +173,74 @@
         overflow: auto;
         max-height: 320px;
       }
-      .enrichment-mini {
-        font-size: 0.78rem;
-        color: var(--muted);
-        margin-top: 0.5rem;
-        padding-top: 0.5rem;
-        border-top: 1px dashed var(--border);
-      }
+      body.exporting-pdf .pdf-skip { display: none !important; }
+      body.exporting-pdf .panel, body.exporting-pdf .opp-card { break-inside: avoid; page-break-inside: avoid; }
     </style>
   </head>
   <body>
     <header>
-      <h1>Org structure simulator</h1>
-      <p>Enter company data — view LLM-modeled <strong>overview</strong> and <strong>org chart</strong> (buying committee).</p>
+      <h1>Phân tích chiến lược hợp tác B2B</h1>
+      <p>Nhập danh sách sản phẩm + bối cảnh chiến lược (công ty bạn &amp; target) — nhận báo cáo cơ hội hợp tác B2B.</p>
     </header>
 
     <div class="layout">
-      <form class="panel" id="f" aria-label="Company analysis form">
-        <h2>Input</h2>
-        <label for="domain">domain</label>
-        <input id="domain" name="domain" required value="3nestinvest.com" />
+      <form class="panel" id="f">
+        <h2>Đầu vào</h2>
+        <h3>Company profile (công ty bạn)</h3>
+        <label for="products">Danh sách sản phẩm / dịch vụ</label>
+        <textarea
+          id="products"
+          name="products"
+          required
+          rows="4"
+          placeholder="Mỗi dòng một sản phẩm/dịch vụ"
+        >Edge monitoring SaaS
+API-first IoT integration platform
+Onboarding &amp; support gói enterprise</textarea>
 
-        <label for="corporate_initiatives">corporate_initiatives</label>
-        <textarea id="corporate_initiatives" name="corporate_initiatives" required>Expand edge monitoring platform, API-first, cloud partner integrations.</textarea>
+        <label for="corporate_initiatives">Corporate Initiatives</label>
+        <textarea id="corporate_initiatives" name="corporate_initiatives" required rows="2">Expand edge monitoring platform, API-first, cloud partner integrations.</textarea>
 
-        <label for="trigger_events">trigger_events</label>
-        <textarea id="trigger_events" name="trigger_events">Series A, OEM IoT partnership.</textarea>
+        <label for="trigger_events">Trigger Events</label>
+        <textarea id="trigger_events" name="trigger_events" rows="2">Series A, OEM IoT partnership.</textarea>
 
-        <label for="tech_stack">tech_stack</label>
+        <label for="tech_stack">Technology Stack</label>
         <input id="tech_stack" name="tech_stack" value="Kubernetes, MQTT, TimescaleDB" />
 
-        <label for="financial_capacity">financial_capacity</label>
+        <label for="financial_capacity">Financial Capacity</label>
         <input id="financial_capacity" name="financial_capacity" value="PoC budget ~$20k USD" />
 
-        <label for="vendor_offering">Your offering to target (vendor_offering)</label>
-        <textarea
-          id="vendor_offering"
-          name="vendor_offering"
-          rows="3"
-          placeholder="e.g. Edge monitoring SaaS license + 90-day onboarding; ACV ~$80k; enterprise motion via Solutions Architect + security review."
-        ></textarea>
+        <h3>Company target (công ty mục tiêu)</h3>
+        <label for="target_domain">domain</label>
+        <input id="target_domain" name="target_domain" required value="acme-industrial.example" />
 
-        <label for="relationship_to_target">Current relationship with target (optional)</label>
-        <textarea
-          id="relationship_to_target"
-          name="relationship_to_target"
-          rows="2"
-          placeholder="Cold outbound / demoed with Head of Engineering / OEM partner intro…"
-        ></textarea>
+        <label for="target_corporate_initiatives">Corporate Initiatives</label>
+        <textarea id="target_corporate_initiatives" name="target_corporate_initiatives" required rows="2">Mở rộng nhà máy thông minh, SCADA, giám sát thiết bị công nghiệp.</textarea>
 
-        <p class="hint muted">
-          Size (SME / Scale-up / Enterprise), business model (B2B/B2C/B2B2C), and industry are inferred server-side from
-          <strong>domain</strong>, <strong>corporate_initiatives</strong>, <strong>tech_stack</strong>, etc. — no manual entry needed.
-        </p>
+        <label for="target_trigger_events">Trigger Events</label>
+        <textarea id="target_trigger_events" name="target_trigger_events" rows="2">Series B, triển khai edge tại 3 nhà máy pilot.</textarea>
 
-        <label for="output_language">Response language</label>
-        <select id="output_language" name="output_language">
-          <option value="en" selected>English</option>
-          <option value="vi">Tiếng Việt</option>
-        </select>
+        <label for="target_tech_stack">Technology Stack</label>
+        <input id="target_tech_stack" name="target_tech_stack" value="SCADA, OPC-UA, Azure IoT" />
 
-        <button type="submit" class="primary" id="btn">Analyze</button>
+        <label for="target_financial_capacity">Financial Capacity</label>
+        <input id="target_financial_capacity" name="target_financial_capacity" value="Ngân sách pilot ~$50k USD" />
+
+        <button type="submit" class="primary" id="btn">Phân tích</button>
       </form>
 
-      <div class="results-stack" id="results-column">
-        <div id="status" class="alert loading">No API call yet — click <strong>Analyze</strong> to see results.</div>
+      <div class="results-stack">
+        <div id="status" class="alert loading">Chưa gọi API — bấm <strong>Phân tích</strong>.</div>
         <div id="error-box" class="alert error hidden"></div>
         <div id="success-panel" class="hidden">
           <div class="export-bar pdf-skip">
-            <button type="button" class="btn-export" id="btn-export-pdf">Export PDF</button>
-            <span id="export-pdf-status" class="export-status muted" aria-live="polite"></span>
+            <button type="button" class="btn-export" id="btn-export-pdf">Xuất PDF</button>
+            <span id="export-pdf-status" class="muted" style="font-size:0.78rem"></span>
           </div>
           <div id="pdf-export-root">
-            <p class="pdf-cover-meta" id="pdf-cover-meta"></p>
-          <section class="panel" aria-labelledby="ov-title">
-            <h2 id="ov-title">Company overview</h2>
-            <div class="overview-hero">
-              <div>
-                <p class="name" id="ov-name"></p>
-                <p class="domain" id="ov-domain"></p>
-              </div>
-              <div class="badges" id="ov-badges"></div>
-            </div>
-            <p class="enrichment-mini" id="ov-enrich" hidden></p>
-          </section>
-
-          <section class="panel" aria-labelledby="org-title">
-            <h2 id="org-title">Organization model (division → segment → role)</h2>
-            <div class="org-toolbar pdf-skip">
-              <span class="org-toolbar-label">View</span>
-              <div class="segment" role="group" aria-label="Org view mode">
-                <button type="button" class="seg active" id="org-v-cards" aria-pressed="true">Tree</button>
-                <button type="button" class="seg" id="org-v-map" aria-pressed="false">Map</button>
-              </div>
-            </div>
-            <details class="play-legend">
-              <summary>Quick guide: engagement plays</summary>
-              <ul>
-                <li><strong>Category (blue tag)</strong> — touchpoint theme: budget/ROI, security, technical integration, timeline, vendor risk, internal alignment, operations &amp; KPI…</li>
-                <li><strong>Priority (Low / Med / High)</strong> — how soon sales should run this play: <strong>High</strong> (green) = do first / blocker if skipped; <strong>Med</strong> (amber) = important; <strong>Low</strong> (gray) = later or optional.</li>
-                <li><strong>Text</strong> — concrete seller action for this role in this deal (meeting, artifact, gate, workshop — grounded in your input).</li>
-              </ul>
-            </details>
-            <div id="org-cards-panel">
-              <div id="org-tree-root" class="org-tree"></div>
-            </div>
-            <div id="org-map-panel" class="hidden pdf-skip">
-              <div class="org-map-scroll" id="org-map-scroll">
-                <div id="org-map-root"></div>
-              </div>
-              <p class="map-legend pdf-skip">
-                Each large row = division; boxes in the row = segments; center = company. Dashed lines are illustrative only.
-              </p>
-            </div>
-          </section>
+            <p id="pdf-cover-meta" style="font-size:0.8rem;color:var(--muted);margin:0 0 0.75rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)"></p>
+            <div id="report-root"></div>
           </div>
-
           <details class="panel raw pdf-skip">
             <summary>Full API JSON</summary>
             <pre id="raw-json"></pre>
@@ -635,281 +258,182 @@
           .replace(/"/g, "&quot;");
       }
 
-      function truncate(s, max) {
-        const t = String(s ?? "");
-        return t.length <= max ? t : t.slice(0, Math.max(0, max - 1)) + "\u2026";
+      function ul(items) {
+        if (!items || !items.length) return "<p class='muted'>—</p>";
+        return "<ul class='compact'>" + items.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
       }
 
-      function deptHue(dept) {
-        const d = String(dept ?? "");
-        let h = 0;
-        for (let i = 0; i < d.length; i++) h = (h * 31 + d.charCodeAt(i)) >>> 0;
-        return h % 360;
-      }
-
-      const PLAY_CATEGORY_LABELS_EN = {
-        budget_roi: "Budget & ROI",
-        security_compliance: "Security & compliance",
-        technical_integration: "Technical integration",
-        timeline_delivery: "Timeline & delivery",
-        vendor_risk: "Vendor risk",
-        org_politics: "Internal alignment",
-        operations_kpi: "Operations & KPI",
-        other: "Other",
-      };
-      const PLAY_CATEGORY_LABELS_VI = {
-        budget_roi: "Ngân sách & ROI",
-        security_compliance: "Bảo mật & tuân thủ",
-        technical_integration: "Tích hợp kỹ thuật",
-        timeline_delivery: "Tiến độ & bàn giao",
-        vendor_risk: "Rủi ro nhà cung cấp",
-        org_politics: "Phối hợp nội bộ",
-        operations_kpi: "Vận hành & KPI",
-        other: "Khác",
-      };
-      const PRIORITY_LABELS_EN = { low: "Low", medium: "Med", high: "High" };
-      const PRIORITY_LABELS_VI = { low: "Thấp", medium: "TB", high: "Cao" };
-      const PRIORITY_CLASS = { low: "impact-low", medium: "impact-med", high: "impact-high" };
-
-      let lastOutputLanguage = "en";
-
-      function playCategoryLabelsFor(lang) {
-        return lang === "vi" ? PLAY_CATEGORY_LABELS_VI : PLAY_CATEGORY_LABELS_EN;
-      }
-      function playPriorityLabelsFor(lang) {
-        return lang === "vi" ? PRIORITY_LABELS_VI : PRIORITY_LABELS_EN;
-      }
-
-      function roleEngagementPlays(row) {
-        return row.engagement_plays || row.concerns || [];
-      }
-
-      function renderEngagementPlays(row, lang) {
-        const CATEGORY_LABELS = playCategoryLabelsFor(lang);
-        const PRIORITY_LABELS = playPriorityLabelsFor(lang);
-        const list = roleEngagementPlays(row);
-        if (!list.length) {
-          const empty =
-            lang === "vi"
-              ? "Chưa có hướng xử lý cho vai trò này."
-              : "No engagement plays for this role yet.";
-          return `<p class="concern-empty muted">${esc(empty)}</p>`;
-        }
-        const items = list
-          .map((c) => {
-            if (typeof c === "string") {
-              return `<li class="concern-item legacy"><p class="concern-text">${esc(c)}</p></li>`;
-            }
-            const catKey = c.category || "other";
-            const catLabel = CATEGORY_LABELS[catKey] || catKey;
-            const imp = c.impact || "medium";
-            const impLabel = PRIORITY_LABELS[imp] || imp;
-            const impCls = PRIORITY_CLASS[imp] || "impact-med";
-            return `<li class="concern-item">
-              <div class="concern-meta">
-                <span class="concern-cat">${esc(catLabel)}</span>
-                <span class="concern-impact ${impCls}">${esc(impLabel)}</span>
-              </div>
-              <p class="concern-text">${esc(c.text || "")}</p>
-            </li>`;
-          })
+      function stakeholderTable(rows) {
+        if (!rows || !rows.length) return "<p class='muted'>—</p>";
+        const head =
+          "<table class='data-table'><thead><tr><th>Phòng ban</th><th>Vai trò</th><th>Mức tham gia</th></tr></thead><tbody>";
+        const body = rows
+          .map(
+            (r) =>
+              "<tr><td>" +
+              esc(r.department) +
+              "</td><td>" +
+              esc(r.role || "—") +
+              "</td><td><span class='badge'>" +
+              esc(r.involvement) +
+              "</span></td></tr>",
+          )
           .join("");
-        const blockTitle =
-          lang === "vi" ? "Cách xử lý trong deal" : "How to engage in this deal";
-        return `<p class="concern-block-title">${esc(blockTitle)}</p><ul class="concern-list">${items}</ul>`;
+        return head + body + "</tbody></table>";
       }
 
-      function renderOrgTreeCards(bom, lang) {
-        const divs = bom && Array.isArray(bom.divisions) ? bom.divisions : [];
-        if (!divs.length) {
-          return '<p class="division-sum">No business_org_model data yet.</p>';
+      function scopeTable(scope) {
+        if (!scope) return "<p class='muted'>—</p>";
+        let html = "<table class='data-table'><tbody>";
+        html +=
+          "<tr><th>Thời lượng</th><td>" +
+          esc(scope.duration) +
+          "</td></tr><tr><th>Ngân sách (band)</th><td>" +
+          esc(scope.budget_band) +
+          (scope.budget_range_note ? " — " + esc(scope.budget_range_note) : "") +
+          "</td></tr><tr><th>Độ tin cậy</th><td>" +
+          esc(scope.confidence) +
+          "</td></tr></tbody></table>";
+
+        if (scope.phases && scope.phases.length) {
+          html +=
+            "<p class='sub-h'>Giai đoạn</p><table class='data-table'><thead><tr><th>Giai đoạn</th><th>Timeline</th></tr></thead><tbody>";
+          html += scope.phases
+            .map((p) => "<tr><td>" + esc(p.name) + "</td><td>" + esc(p.timeline) + "</td></tr>")
+            .join("");
+          html += "</tbody></table>";
         }
-        return divs
-          .map((div) => {
-            const segs = div.segments || [];
-            const segHtml = segs
-              .map((seg) => {
-                const roles = seg.roles || [];
-                const rolesHtml = roles
-                  .map(
-                    (row) => `
-            <article class="role-card">
-              <p class="role">${esc(row.role)}</p>
-              <span class="power">${esc(row.power_level)}</span>
-              ${renderEngagementPlays(row, lang)}
-            </article>`,
-                  )
-                  .join("");
-                return `
-          <div class="segment-block">
-            <h4>${esc(seg.name)}</h4>
-            ${seg.summary ? `<p class="segment-sum">${esc(seg.summary)}</p>` : ""}
-            <div class="segment-roles">${rolesHtml}</div>
-          </div>`;
-              })
+        if (scope.personnel && scope.personnel.length) {
+          html +=
+            "<p class='sub-h'>Nhân sự</p><table class='data-table'><thead><tr><th>Chức năng</th><th>Số người</th></tr></thead><tbody>";
+          html += scope.personnel
+            .map(
+              (p) =>
+                "<tr><td>" + esc(p.function) + "</td><td>" + esc(p.headcount) + "</td></tr>",
+            )
+            .join("");
+          html += "</tbody></table>";
+        }
+        if (scope.assumptions && scope.assumptions.length) {
+          html += "<p class='sub-h'>Giả định ước tính</p>" + ul(scope.assumptions);
+        }
+        return html;
+      }
+
+      function renderReport(result) {
+        const r = result;
+        let html = "";
+
+        html += "<section class='panel'><h2>Tóm tắt</h2><div class='summary-box'>" + esc(r.executive_summary) + "</div></section>";
+
+        if (r.missing_field_questions && r.missing_field_questions.length) {
+          html +=
+            "<section class='panel'><h2>Câu hỏi bổ sung</h2><div class='questions-box'>" +
+            ul(r.missing_field_questions) +
+            "</div></section>";
+        }
+
+        if (r.additional_assumptions && r.additional_assumptions.length) {
+          html += "<section class='panel'><h2>Giả định bổ sung</h2><ul class='compact'>";
+          html += r.additional_assumptions
+            .map(
+              (a) =>
+                "<li>" +
+                esc(a.text) +
+                " <span class='badge'>" +
+                esc(a.confidence) +
+                "</span></li>",
+            )
+            .join("");
+          html += "</ul></section>";
+        }
+
+        const sf = r.strategic_fit;
+        if (sf) {
+          html +=
+            "<section class='panel'><h2>Phù hợp chiến lược</h2><p class='opp-meta'>" +
+            esc(sf.capability_comparison) +
+            "</p><p class='sub-h'>Pain points (target)</p>" +
+            ul(sf.target_pain_points) +
+            "<p class='sub-h'>Mô hình hợp tác đề xuất</p>" +
+            ul(sf.collaboration_models) +
+            "</section>";
+        }
+
+        (r.opportunities || []).forEach((opp, i) => {
+          html += "<section class='opp-card panel'><h3>Cơ hội " + (i + 1) + ": " + esc(opp.name) + "</h3>";
+          html += "<p class='opp-meta'>" + esc(opp.description) + "</p>";
+          html += "<p class='opp-meta'><strong>Giá trị hai bên:</strong> " + esc(opp.value_for_both) + "</p>";
+          html += "<p class='sub-h'>Điều kiện tiên quyết</p>" + ul(opp.prerequisites);
+          html += "<p class='sub-h'>Phòng ban / stakeholder (target)</p>" + stakeholderTable(opp.stakeholders);
+          html += "<p class='sub-h'>Ước tính quy mô</p>" + scopeTable(opp.scope_estimate);
+          if (opp.risks && opp.risks.length) {
+            html += "<p class='sub-h'>Rủi ro</p><ul class='compact'>";
+            html += opp.risks
+              .map(
+                (x) =>
+                  "<li><strong>" +
+                  esc(x.risk) +
+                  "</strong> — Giảm thiểu: " +
+                  esc(x.mitigation) +
+                  "</li>",
+              )
               .join("");
-            return `
-        <section class="division-block">
-          <header class="division-head">
-            <h3>${esc(div.name)}</h3>
-            ${div.summary ? `<p class="division-sum">${esc(div.summary)}</p>` : ""}
-          </header>
-          ${segHtml}
-        </section>`;
-          })
-          .join("");
-      }
-
-      function buildOrgMapSvg(companyName, bom) {
-        const divisions = bom && Array.isArray(bom.divisions) ? bom.divisions : [];
-        if (!divisions.length) {
-          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 100" width="100%" height="100"><text x="24" y="56" font-size="14" fill="#64748b" font-family="Segoe UI,system-ui,sans-serif">No org model yet.</text></svg>`;
-        }
-        const margin = 26;
-        const contentW = 900;
-        const cx = margin + contentW / 2;
-        const hubY = 48;
-        const hubR = 40;
-        const font = "Segoe UI,system-ui,sans-serif";
-        let y = 108;
-        let body = "";
-        body += `<circle cx="${cx}" cy="${hubY}" r="${hubR}" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>`;
-        body += `<text x="${cx}" y="${hubY + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="${font}">${esc(truncate(companyName, 28))}</text>`;
-
-        for (let di = 0; di < divisions.length; di++) {
-          const div = divisions[di];
-          const fanX = cx + (di - (divisions.length - 1) / 2) * 16;
-          body += `<path d="M ${cx} ${hubY + hubR} L ${fanX} ${y - 3}" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>`;
-          body += `<text x="${margin + 6}" y="${y + 16}" font-size="12" font-weight="700" fill="#0f172a" font-family="${font}">${esc(truncate(div.name, 46))}</text>`;
-          const segments = div.segments || [];
-          const n = Math.max(segments.length, 1);
-          const sw = Math.min(228, Math.floor((contentW - 40) / n) - 10);
-          let sx = margin + 12;
-          const segTop = y + 26;
-          let maxBottom = segTop;
-          for (const seg of segments) {
-            const roles = seg.roles || [];
-            const sh = 38 + roles.length * 46;
-            const hue = deptHue(String(div.name) + String(seg.name));
-            const fill = `hsl(${hue} 42% 96%)`;
-            const stroke = `hsl(${hue} 36% 78%)`;
-            body += `<rect x="${sx}" y="${segTop}" width="${sw}" height="${sh}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
-            body += `<text x="${sx + sw / 2}" y="${segTop + 15}" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" font-family="${font}">${esc(truncate(seg.name, 24))}</text>`;
-            let ry = segTop + 22;
-            for (const role of roles) {
-              body += `<text x="${sx + 7}" y="${ry + 11}" font-size="9" font-weight="700" fill="#0f172a" font-family="${font}">${esc(truncate(role.role, 28))}</text>`;
-              body += `<text x="${sx + 7}" y="${ry + 23}" font-size="8" fill="#64748b" font-family="${font}">${esc(truncate(role.power_level, 32))}</text>`;
-              ry += 46;
-            }
-            maxBottom = Math.max(maxBottom, segTop + sh);
-            sx += sw + 12;
+            html += "</ul>";
           }
-          y = maxBottom + 22;
+          if (opp.dependencies && opp.dependencies.length) {
+            html += "<p class='sub-h'>Phụ thuộc</p>" + ul(opp.dependencies);
+          }
+          if (opp.kpis && opp.kpis.length) {
+            html += "<p class='sub-h'>KPI</p><ul class='compact'>";
+            html += opp.kpis
+              .map((k) => "<li><strong>" + esc(k.name) + "</strong>: " + esc(k.rationale) + "</li>")
+              .join("");
+            html += "</ul>";
+          }
+          html += "<p class='sub-h'>Bước tiếp theo (cơ hội)</p>" + ul(opp.next_steps);
+          html += "</section>";
+        });
+
+        html +=
+          "<section class='panel'><h2>Hành động ưu tiên</h2>" +
+          ul(r.priority_next_steps) +
+          "</section>";
+
+        const kick = r.kickoff_meeting;
+        if (kick) {
+          html +=
+            "<section class='panel'><h2>Kickoff meeting</h2><p class='sub-h'>Agenda</p>" +
+            ul(kick.agenda) +
+            "<p class='sub-h'>Checklist tài liệu</p>" +
+            ul(kick.document_checklist) +
+            "</section>";
         }
-        const totalH = y + 24;
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${margin * 2 + contentW} ${totalH}" width="100%" height="${totalH}" font-family="${font}">${body}</svg>`;
+
+        html +=
+          "<section class='panel'><h2>Giả định chính</h2>" +
+          ul(r.key_assumptions) +
+          "<h2 style='margin-top:1rem;font-size:0.75rem;text-transform:uppercase;color:var(--muted)'>Câu hỏi cần trả lời</h2>" +
+          ul(r.questions_to_answer || []) +
+          "</section>";
+
+        return html;
       }
 
       const statusEl = document.getElementById("status");
       const errorBox = document.getElementById("error-box");
       const successPanel = document.getElementById("success-panel");
       const btn = document.getElementById("btn");
-      const orgCardsPanel = document.getElementById("org-cards-panel");
-      const orgMapPanel = document.getElementById("org-map-panel");
-      const btnOrgCards = document.getElementById("org-v-cards");
-      const btnOrgMap = document.getElementById("org-v-map");
-
-      function setOrgView(mode) {
-        const isMap = mode === "map";
-        orgMapPanel.classList.toggle("hidden", !isMap);
-        orgCardsPanel.classList.toggle("hidden", isMap);
-        btnOrgCards.classList.toggle("active", !isMap);
-        btnOrgMap.classList.toggle("active", isMap);
-        btnOrgCards.setAttribute("aria-pressed", String(!isMap));
-        btnOrgMap.setAttribute("aria-pressed", String(isMap));
-      }
+      let lastExportPayload = null;
 
       function setLoading(on) {
         btn.disabled = on;
         if (on) {
           statusEl.classList.remove("hidden");
           statusEl.className = "alert loading";
-          statusEl.innerHTML = "Calling API…";
+          statusEl.textContent = "Đang gọi API…";
         }
       }
-
-      btnOrgCards.addEventListener("click", () => setOrgView("cards"));
-      btnOrgMap.addEventListener("click", () => setOrgView("map"));
-
-      let lastExportPayload = null;
-      const btnExportPdf = document.getElementById("btn-export-pdf");
-      const exportPdfStatus = document.getElementById("export-pdf-status");
-
-      function safePdfFilename(name) {
-        const base = String(name ?? "report")
-          .trim()
-          .replace(/[^\w\-]+/g, "_")
-          .replace(/^_+|_+$/g, "")
-          .slice(0, 48);
-        const d = new Date();
-        const stamp = d.toISOString().slice(0, 10);
-        return `${base || "org"}_${stamp}.pdf`;
-      }
-
-      async function exportResultsPdf() {
-        if (!lastExportPayload || typeof html2pdf !== "function") {
-          if (exportPdfStatus) {
-            exportPdfStatus.textContent =
-              typeof html2pdf !== "function"
-                ? "PDF library not loaded. Refresh the page."
-                : "Run Analyze first.";
-          }
-          return;
-        }
-        const root = document.getElementById("pdf-export-root");
-        if (!root) return;
-
-        const r = lastExportPayload.result;
-        const playLegend = document.querySelector("details.play-legend");
-        const wasLegendOpen = playLegend?.open;
-        if (playLegend) playLegend.open = true;
-
-        setOrgView("cards");
-        if (btnExportPdf) btnExportPdf.disabled = true;
-        if (exportPdfStatus) exportPdfStatus.textContent = "Generating PDF…";
-        document.body.classList.add("exporting-pdf");
-
-        const filename = safePdfFilename(r.company_overview?.name);
-        const opt = {
-          margin: [8, 8, 8, 8],
-          filename,
-          image: { type: "jpeg", quality: 0.92 },
-          html2canvas: {
-            scale: 2,
-            useCORS: true,
-            logging: false,
-            scrollY: 0,
-          },
-          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-          pagebreak: { mode: ["css", "legacy"], avoid: [".role-card", ".division-block"] },
-        };
-
-        try {
-          await html2pdf().set(opt).from(root).save();
-          if (exportPdfStatus) exportPdfStatus.textContent = "Downloaded " + filename;
-        } catch (err) {
-          console.error("PDF export failed", err);
-          if (exportPdfStatus) exportPdfStatus.textContent = "Export failed: " + String(err);
-        } finally {
-          document.body.classList.remove("exporting-pdf");
-          if (playLegend && wasLegendOpen === false) playLegend.open = false;
-          if (btnExportPdf) btnExportPdf.disabled = false;
-        }
-      }
-
-      btnExportPdf?.addEventListener("click", () => {
-        void exportResultsPdf();
-      });
 
       function showError(msg) {
         errorBox.textContent = msg;
@@ -923,79 +447,34 @@
         statusEl.classList.add("hidden");
         successPanel.classList.remove("hidden");
         lastExportPayload = payload;
-        if (exportPdfStatus) exportPdfStatus.textContent = "";
 
         const r = payload.result;
-        const en = payload.enrichment;
-        lastOutputLanguage = payload.output_language || "en";
-        const lang = lastOutputLanguage;
-
         const cover = document.getElementById("pdf-cover-meta");
         if (cover) {
-          const when = new Date().toLocaleString(undefined, {
+          const when = new Date().toLocaleString("vi-VN", {
             dateStyle: "medium",
             timeStyle: "short",
           });
-          const reportLabel =
-            lang === "vi" ? "Báo cáo mô phỏng org" : "Org simulation report";
-          const generatedLabel = lang === "vi" ? "Tạo lúc" : "Generated";
+          const seller =
+            (payload.enrichment?.products_list || []).slice(0, 2).join(", ") ||
+            "Seller";
           cover.textContent =
-            reportLabel +
-            " · " +
-            (r.company_overview?.name || "Company") +
-            " · " +
-            (r.company_overview?.domain || "") +
-            " · " +
-            generatedLabel +
-            " " +
+            "Báo cáo chiến lược hợp tác B2B · " +
+            seller +
+            " → " +
+            (payload.enrichment?.target_domain || "") +
+            " · Tạo lúc " +
             when;
         }
 
-        document.getElementById("ov-name").textContent = r.company_overview.name;
-        document.getElementById("ov-domain").textContent = r.company_overview.domain;
-        const badges = document.getElementById("ov-badges");
-        badges.innerHTML = [
-          `<span class="badge">${esc(r.company_overview.stage)}</span>`,
-          `<span class="badge neutral">${esc(r.company_overview.analyzed_model)}</span>`,
-        ].join("");
-
-        const enrichP = document.getElementById("ov-enrich");
-        if (en) {
-          enrichP.hidden = false;
-          enrichP.textContent =
-            "Inferred from input (server): " +
-            [en.estimated_size, en.business_model, en.industry].filter(Boolean).join(" · ");
-        } else {
-          enrichP.hidden = true;
-        }
-
-        document.getElementById("org-tree-root").innerHTML = renderOrgTreeCards(
-          r.business_org_model || { divisions: [] },
-          lang,
-        );
-
-        document.getElementById("org-map-root").innerHTML = buildOrgMapSvg(
-          r.company_overview.name,
-          r.business_org_model || { divisions: [] },
-        );
-        setOrgView("cards");
-
+        document.getElementById("report-root").innerHTML = renderReport(r);
         document.getElementById("raw-json").textContent = JSON.stringify(payload, null, 2);
       }
 
       document.getElementById("f").addEventListener("submit", async (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
-        const body = {
-          domain: fd.get("domain"),
-          corporate_initiatives: fd.get("corporate_initiatives"),
-          trigger_events: fd.get("trigger_events"),
-          tech_stack: fd.get("tech_stack"),
-          financial_capacity: fd.get("financial_capacity"),
-          vendor_offering: fd.get("vendor_offering"),
-          relationship_to_target: fd.get("relationship_to_target"),
-          output_language: fd.get("output_language") || "en",
-        };
+        const body = Object.fromEntries(fd.entries());
 
         setLoading(true);
         errorBox.classList.add("hidden");
@@ -1009,21 +488,38 @@
           });
           const j = await res.json();
           if (!res.ok) {
-            showError(j.error || res.statusText || "HTTP error " + res.status);
+            showError(j.error || res.statusText);
             return;
           }
           if (!j.ok || !j.result) {
             showError(j.error || "Invalid response");
             return;
           }
-          renderSuccess({
-            ...j,
-            output_language: body.output_language,
-          });
+          renderSuccess(j);
         } catch (err) {
           showError(String(err));
         } finally {
           setLoading(false);
+        }
+      });
+
+      document.getElementById("btn-export-pdf")?.addEventListener("click", async () => {
+        if (!lastExportPayload || typeof html2pdf !== "function") return;
+        const root = document.getElementById("pdf-export-root");
+        document.body.classList.add("exporting-pdf");
+        try {
+          await html2pdf()
+            .set({
+              margin: [8, 8, 8, 8],
+              filename: "partnership_report.pdf",
+              image: { type: "jpeg", quality: 0.92 },
+              html2canvas: { scale: 2 },
+              jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+            })
+            .from(root)
+            .save();
+        } finally {
+          document.body.classList.remove("exporting-pdf");
         }
       });
     </script>

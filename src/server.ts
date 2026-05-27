@@ -2,9 +2,9 @@ import "dotenv/config";
 import cors from "cors";
 import express from "express";
 import OpenAI from "openai";
-import { AnalyzeCompanyBodySchema } from "./schemas/analyze-company.schema.js";
-import { enrichCompanyInput } from "./services/enrichment.js";
-import { simulateOrganization } from "./services/organization-simulator.service.js";
+import { PartnershipInputSchema } from "./schemas/partnership-input.schema.js";
+import { enrichPartnershipInput } from "./services/enrichment.js";
+import { analyzePartnership } from "./services/partnership-analysis.service.js";
 
 function resolveBaseURL(): string | undefined {
   const raw = process.env.OPENAI_BASE_URL?.trim();
@@ -25,7 +25,7 @@ app.use(express.json({ limit: "512kb" }));
 app.use(express.static("public"));
 
 app.post("/api/analyze", async (req, res) => {
-  const parsed = AnalyzeCompanyBodySchema.safeParse(req.body);
+  const parsed = PartnershipInputSchema.safeParse(req.body);
   if (!parsed.success) {
     res
       .status(400)
@@ -42,10 +42,10 @@ app.post("/api/analyze", async (req, res) => {
   }
 
   try {
-    const enriched = enrichCompanyInput(parsed.data);
+    const enriched = enrichPartnershipInput(parsed.data);
     const baseURL = resolveBaseURL();
     const openai = new OpenAI({ apiKey: key, ...(baseURL ? { baseURL } : {}) });
-    const result = await simulateOrganization(openai, enriched);
+    const result = await analyzePartnership(openai, enriched);
     res.json({ ok: true, enrichment: enriched, result });
   } catch (e) {
     if (e instanceof OpenAI.APIError) {
@@ -84,5 +84,5 @@ app.post("/api/analyze", async (req, res) => {
 
 const port = Number(process.env.PORT) || 3000;
 app.listen(port, () => {
-  console.log(`Org simulator MVP http://localhost:${port}`);
+  console.log(`B2B Partnership Analyzer http://localhost:${port}`);
 });
