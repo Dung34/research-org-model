@@ -4,6 +4,7 @@ import {
   BusinessModelSchema,
   EstimatedSizeSchema,
 } from "../schemas/analyze-company.schema.js";
+import { vendorOfferingBlob } from "./vendor-context.js";
 
 type EstimatedSize = z.infer<typeof EstimatedSizeSchema>;
 type BusinessModel = z.infer<typeof BusinessModelSchema>;
@@ -57,7 +58,7 @@ function clamp01(x: number): number {
 }
 
 function blob(input: EnrichedCompanyInput): string {
-  return `${input.corporate_initiatives} ${input.trigger_events} ${input.financial_capacity} ${input.tech_stack} ${input.industry} ${input.vendor_offering ?? ""} ${input.relationship_to_target ?? ""}`.toLowerCase();
+  return `${input.corporate_initiatives} ${input.trigger_events} ${input.financial_capacity} ${input.tech_stack} ${input.industry} ${vendorOfferingBlob(input)} ${input.relationship_to_target ?? ""}`.toLowerCase();
 }
 
 /** Strip protocol/path; lowercase hostname; drop leading www. */
@@ -192,7 +193,7 @@ export function scoreCommercialMotion(
   regulatoryPressure: number,
 ): number {
   let s = 0.35 + 0.35 * techIntensity - 0.25 * regulatoryPressure;
-  const vo = (input.vendor_offering ?? "").toLowerCase();
+  const vo = vendorOfferingBlob(input);
   if (/\b(developer|plg|freemium|self-?serve|api first)\b/.test(vo)) s += 0.3;
   if (/\b(top-?down|mandate|c-level|ban lãnh đạo)\b/i.test(input.corporate_initiatives)) s -= 0.15;
   return clamp01(s);

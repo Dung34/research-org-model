@@ -1,5 +1,7 @@
 import type { EnrichedCompanyInput } from "../schemas/analyze-company.schema.js";
+import { resolveVendorContext } from "../schemas/analyze-company.schema.js";
 import { buildOutputQualityContract } from "../prompts/org-simulator-prompts.js";
+import { buildIndustryAdaptationBlock } from "../prompts/industry-adaptation.js";
 import {
   deriveOverviewBase,
   formatOverviewBaseBlock,
@@ -12,23 +14,33 @@ export function buildPromptContext(input: EnrichedCompanyInput): string {
   const profile = scoreOrgProfile(input);
   const outputLanguage = input.output_language ?? "en";
   const outputQuality = buildOutputQualityContract(outputLanguage);
+  const industryBlock = buildIndustryAdaptationBlock(input.industry_archetype);
+  const { products, focusOn, effectiveOffering } = resolveVendorContext(input);
   const narrativeNote =
     outputLanguage === "vi"
-      ? "Vietnamese narrative for summaries/engagement_plays; English enums and job titles in `role`"
+      ? "Tiếng Việt cho summary/engagement_plays; English job titles trong `role`; power_level labels tiếng Anh"
       : "English narrative";
+
+  const focusBlock = focusOn
+    ? `- **focus_on**: ${focusOn}\n- **effective_offering** (map + plays center on this): ${effectiveOffering}`
+    : `- **focus_on**: *(không có — dùng toàn bộ danh sách sản phẩm)*\n- **effective_offering**: ${effectiveOffering}`;
 
   return `
 ${formatOverviewBaseBlock(overviewBase)}
 
 ${formatProfileVectorBlock(profile)}
 
-## Vendor context (you — seller researching / selling into the target)
-- **vendor_offering** (what you sell, ACV/pilot/enterprise motion, buyer persona in target): ${(input.vendor_offering ?? "").trim() || "*(NOT PROVIDED — Economic Buyer in org chart is a reference hypothesis only)*"}
-- **relationship_to_target** (who you have met, PoC, cold, partner…): ${(input.relationship_to_target ?? "").trim() || "*(none)*"}
+## Vendor context (công ty bạn — seller)
+- **vendor_products**:
+${products.map((p) => `  - ${p}`).join("\n")}
+${focusBlock}
+- **relationship_to_target**: ${(input.relationship_to_target ?? "").trim() || "*(none)*"}
 
-**Note:** Without a concrete \`vendor_offering\`, you cannot know the final PO signatory. When missing: still model a buying committee from the **Profile vector**, but Economic Buyer engagement plays should use **"assumption based on pattern"** and discovery-oriented next steps.
+**Offering scope rule:** Plays and department filter MUST align with \`effective_offering\`. Do not invent product capabilities outside listed products.
 
-## Raw company input (must surface in engagement_plays — ${narrativeNote})
+${industryBlock}
+
+## Target company (công ty mục tiêu — ${narrativeNote})
 - domain: ${input.domain}
 - corporate_initiatives: ${input.corporate_initiatives}
 - trigger_events: ${input.trigger_events || "(none)"}
@@ -37,9 +49,10 @@ ${formatProfileVectorBlock(profile)}
 - estimated_size (server-inferred): ${input.estimated_size}
 - business_model (server-inferred): ${input.business_model}
 - industry (server-inferred): ${input.industry}
+- industry_archetype: ${input.industry_archetype}
 
-## power_level (use these English labels in JSON)
-**Economic Buyer**, **Decision Maker**, **Champion**, **Influencer**, **Gatekeeper**.
+## power_level (exact English labels in JSON)
+**Entry Point / Champion**, **Gatekeeper**, **Decision Maker**, **Economic Buyer**.
 
 ${outputQuality}
 `.trim();

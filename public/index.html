@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Org structure simulator</title>
+    <title>Sales map simulator</title>
     <style>
       :root {
         --bg: #f1f5f9;
@@ -509,51 +509,110 @@
         padding-top: 0.5rem;
         border-top: 1px dashed var(--border);
       }
+      .form-section {
+        margin-top: 1rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid var(--border);
+      }
+      .form-section h3 {
+        margin: 0 0 0.5rem;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .play-type-tag {
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #0c4a6e;
+        background: #e0f2fe;
+        padding: 0.12rem 0.4rem;
+        border-radius: 4px;
+      }
+      .risk-tag {
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0.12rem 0.4rem;
+        border-radius: 4px;
+      }
+      .risk-high {
+        color: #991b1b;
+        background: #fee2e2;
+      }
+      .risk-medium {
+        color: #92400e;
+        background: #fef3c7;
+      }
+      .risk-low {
+        color: #166534;
+        background: #dcfce7;
+      }
     </style>
   </head>
   <body>
     <header>
-      <h1>Org structure simulator</h1>
-      <p>Enter company data — view LLM-modeled <strong>overview</strong> and <strong>org chart</strong> (buying committee).</p>
+      <h1>Bản đồ chào hàng (Sales map)</h1>
+      <p>Nhập <strong>công ty bạn</strong> + <strong>công ty mục tiêu</strong> — nhận sơ đồ phòng ban liên quan, phân quyền quyết định và kịch bản tiếp cận.</p>
     </header>
 
     <div class="layout">
       <form class="panel" id="f" aria-label="Company analysis form">
         <h2>Input</h2>
-        <label for="domain">domain</label>
-        <input id="domain" name="domain" required value="3nestinvest.com" />
 
-        <label for="corporate_initiatives">corporate_initiatives</label>
-        <textarea id="corporate_initiatives" name="corporate_initiatives" required>Expand edge monitoring platform, API-first, cloud partner integrations.</textarea>
+        <div class="form-section">
+          <h3>Với công ty tôi</h3>
+          <label for="vendor_products">Danh sách sản phẩm cung cấp (mỗi dòng một sản phẩm)</label>
+          <textarea
+            id="vendor_products"
+            name="vendor_products"
+            rows="4"
+            required
+            placeholder="Edge monitoring SaaS&#10;IoT device security gateway&#10;90-day onboarding &amp; support"
+          >Edge monitoring SaaS
+IoT security gateway
+Professional onboarding (90 days)</textarea>
 
-        <label for="trigger_events">trigger_events</label>
-        <textarea id="trigger_events" name="trigger_events">Series A, OEM IoT partnership.</textarea>
+          <label for="vendor_focus_on">Focus on (tuỳ chọn)</label>
+          <input
+            id="vendor_focus_on"
+            name="vendor_focus_on"
+            placeholder="VD: Edge monitoring SaaS — để trống = chào toàn bộ danh sách"
+          />
 
-        <label for="tech_stack">tech_stack</label>
-        <input id="tech_stack" name="tech_stack" value="Kubernetes, MQTT, TimescaleDB" />
+          <label for="relationship_to_target">Quan hệ hiện tại với target (tuỳ chọn)</label>
+          <textarea
+            id="relationship_to_target"
+            name="relationship_to_target"
+            rows="2"
+            placeholder="Cold outbound / đã demo với Head of Engineering / giới thiệu đối tác…"
+          ></textarea>
+        </div>
 
-        <label for="financial_capacity">financial_capacity</label>
-        <input id="financial_capacity" name="financial_capacity" value="PoC budget ~$20k USD" />
+        <div class="form-section">
+          <h3>Với công ty mục tiêu</h3>
+          <label for="domain">Domain / website</label>
+          <input id="domain" name="domain" required value="3nestinvest.com" />
 
-        <label for="vendor_offering">Your offering to target (vendor_offering)</label>
-        <textarea
-          id="vendor_offering"
-          name="vendor_offering"
-          rows="3"
-          placeholder="e.g. Edge monitoring SaaS license + 90-day onboarding; ACV ~$80k; enterprise motion via Solutions Architect + security review."
-        ></textarea>
+          <label for="corporate_initiatives">Corporate initiatives</label>
+          <textarea id="corporate_initiatives" name="corporate_initiatives" required>Expand edge monitoring platform, API-first, cloud partner integrations.</textarea>
 
-        <label for="relationship_to_target">Current relationship with target (optional)</label>
-        <textarea
-          id="relationship_to_target"
-          name="relationship_to_target"
-          rows="2"
-          placeholder="Cold outbound / demoed with Head of Engineering / OEM partner intro…"
-        ></textarea>
+          <label for="trigger_events">Trigger events</label>
+          <textarea id="trigger_events" name="trigger_events">Series A, OEM IoT partnership.</textarea>
+
+          <label for="tech_stack">Technology stack</label>
+          <input id="tech_stack" name="tech_stack" value="Kubernetes, MQTT, TimescaleDB" />
+
+          <label for="financial_capacity">Financial capacity</label>
+          <input id="financial_capacity" name="financial_capacity" value="PoC budget ~$20k USD" />
+        </div>
 
         <p class="hint muted">
-          Size (SME / Scale-up / Enterprise), business model (B2B/B2C/B2B2C), and industry are inferred server-side from
-          <strong>domain</strong>, <strong>corporate_initiatives</strong>, <strong>tech_stack</strong>, etc. — no manual entry needed.
+          Quy mô (SME / Scale-up / Enterprise), mô hình kinh doanh và ngành được suy luận server-side từ domain + initiatives + tech stack.
         </p>
 
         <label for="output_language">Response language</label>
@@ -588,7 +647,8 @@
           </section>
 
           <section class="panel" aria-labelledby="org-title">
-            <h2 id="org-title">Organization model (division → segment → role)</h2>
+            <h2 id="org-title">Bản đồ chào hàng (phòng ban → mảng → vai trò)</h2>
+            <p class="enrichment-mini" id="sales-map-meta" hidden></p>
             <div class="org-toolbar pdf-skip">
               <span class="org-toolbar-label">View</span>
               <div class="segment" role="group" aria-label="Org view mode">
@@ -597,11 +657,14 @@
               </div>
             </div>
             <details class="play-legend">
-              <summary>Quick guide: engagement plays</summary>
+              <summary>Hướng dẫn: Power level &amp; engagement plays</summary>
               <ul>
-                <li><strong>Category (blue tag)</strong> — touchpoint theme: budget/ROI, security, technical integration, timeline, vendor risk, internal alignment, operations &amp; KPI…</li>
-                <li><strong>Priority (Low / Med / High)</strong> — how soon sales should run this play: <strong>High</strong> (green) = do first / blocker if skipped; <strong>Med</strong> (amber) = important; <strong>Low</strong> (gray) = later or optional.</li>
-                <li><strong>Text</strong> — concrete seller action for this role in this deal (meeting, artifact, gate, workshop — grounded in your input).</li>
+                <li><strong>Entry Point / Champion</strong> — người dùng trực tiếp, đau nhất; tiếp cận đầu tiên.</li>
+                <li><strong>Gatekeeper</strong> — IT / An ninh / vận hành kiểm duyệt kỹ thuật.</li>
+                <li><strong>Decision Maker</strong> — trưởng bộ phận, quyết giải pháp có giải quyết bài toán chuyên môn.</li>
+                <li><strong>Economic Buyer</strong> — ngân sách, chốt chi tiền.</li>
+                <li>Mỗi vai trò có <strong>2 plays</strong>: thông điệp gõ cửa + tài liệu/dữ liệu thuyết phục.</li>
+                <li>Mỗi vai trò có thêm <strong>rủi ro triển khai</strong>: mô tả rủi ro, mức độ và hành động giảm thiểu để Sales chuẩn bị trước.</li>
               </ul>
             </details>
             <div id="org-cards-panel">
@@ -647,76 +710,102 @@
         return h % 360;
       }
 
-      const PLAY_CATEGORY_LABELS_EN = {
-        budget_roi: "Budget & ROI",
-        security_compliance: "Security & compliance",
-        technical_integration: "Technical integration",
-        timeline_delivery: "Timeline & delivery",
-        vendor_risk: "Vendor risk",
-        org_politics: "Internal alignment",
-        operations_kpi: "Operations & KPI",
-        other: "Other",
+      const PLAY_TYPE_LABELS_EN = {
+        opening_message: "Opening message",
+        proof_collateral: "Proof / collateral",
       };
-      const PLAY_CATEGORY_LABELS_VI = {
-        budget_roi: "Ngân sách & ROI",
-        security_compliance: "Bảo mật & tuân thủ",
-        technical_integration: "Tích hợp kỹ thuật",
-        timeline_delivery: "Tiến độ & bàn giao",
-        vendor_risk: "Rủi ro nhà cung cấp",
-        org_politics: "Phối hợp nội bộ",
-        operations_kpi: "Vận hành & KPI",
-        other: "Khác",
+      const PLAY_TYPE_LABELS_VI = {
+        opening_message: "Thông điệp gõ cửa",
+        proof_collateral: "Tài liệu / dữ liệu thuyết phục",
       };
-      const PRIORITY_LABELS_EN = { low: "Low", medium: "Med", high: "High" };
-      const PRIORITY_LABELS_VI = { low: "Thấp", medium: "TB", high: "Cao" };
-      const PRIORITY_CLASS = { low: "impact-low", medium: "impact-med", high: "impact-high" };
 
       let lastOutputLanguage = "en";
 
-      function playCategoryLabelsFor(lang) {
-        return lang === "vi" ? PLAY_CATEGORY_LABELS_VI : PLAY_CATEGORY_LABELS_EN;
-      }
-      function playPriorityLabelsFor(lang) {
-        return lang === "vi" ? PRIORITY_LABELS_VI : PRIORITY_LABELS_EN;
+      function playTypeLabelsFor(lang) {
+        return lang === "vi" ? PLAY_TYPE_LABELS_VI : PLAY_TYPE_LABELS_EN;
       }
 
       function roleEngagementPlays(row) {
-        return row.engagement_plays || row.concerns || [];
+        const raw = row.engagement_plays || row.concerns || [];
+        if (!Array.isArray(raw)) return [];
+        return raw.slice(0, 2);
       }
 
       function renderEngagementPlays(row, lang) {
-        const CATEGORY_LABELS = playCategoryLabelsFor(lang);
-        const PRIORITY_LABELS = playPriorityLabelsFor(lang);
+        const TYPE_LABELS = playTypeLabelsFor(lang);
         const list = roleEngagementPlays(row);
         if (!list.length) {
           const empty =
             lang === "vi"
-              ? "Chưa có hướng xử lý cho vai trò này."
+              ? "Chưa có kịch bản tiếp cận cho vai trò này."
               : "No engagement plays for this role yet.";
           return `<p class="concern-empty muted">${esc(empty)}</p>`;
         }
         const items = list
-          .map((c) => {
+          .map((c, i) => {
             if (typeof c === "string") {
-              return `<li class="concern-item legacy"><p class="concern-text">${esc(c)}</p></li>`;
+              const typeKey = i === 0 ? "opening_message" : "proof_collateral";
+              const typeLabel = TYPE_LABELS[typeKey] || typeKey;
+              return `<li class="concern-item">
+              <div class="concern-meta"><span class="play-type-tag">${esc(typeLabel)}</span></div>
+              <p class="concern-text">${esc(c)}</p>
+            </li>`;
             }
-            const catKey = c.category || "other";
-            const catLabel = CATEGORY_LABELS[catKey] || catKey;
-            const imp = c.impact || "medium";
-            const impLabel = PRIORITY_LABELS[imp] || imp;
-            const impCls = PRIORITY_CLASS[imp] || "impact-med";
+            const typeKey = c.type || (i === 0 ? "opening_message" : "proof_collateral");
+            const typeLabel = TYPE_LABELS[typeKey] || typeKey;
             return `<li class="concern-item">
               <div class="concern-meta">
-                <span class="concern-cat">${esc(catLabel)}</span>
-                <span class="concern-impact ${impCls}">${esc(impLabel)}</span>
+                <span class="play-type-tag">${esc(typeLabel)}</span>
               </div>
               <p class="concern-text">${esc(c.text || "")}</p>
             </li>`;
           })
           .join("");
         const blockTitle =
-          lang === "vi" ? "Cách xử lý trong deal" : "How to engage in this deal";
+          lang === "vi" ? "Kịch bản tiếp cận" : "Engagement plays";
         return `<p class="concern-block-title">${esc(blockTitle)}</p><ul class="concern-list">${items}</ul>`;
+      }
+
+      function riskSeverityLabel(severity, lang) {
+        const s = String(severity || "medium").toLowerCase();
+        if (lang === "vi") {
+          if (s === "high") return "Rủi ro cao";
+          if (s === "low") return "Rủi ro thấp";
+          return "Rủi ro trung bình";
+        }
+        if (s === "high") return "High risk";
+        if (s === "low") return "Low risk";
+        return "Medium risk";
+      }
+
+      function renderUsageRisks(row, lang) {
+        const list = Array.isArray(row.usage_risks) ? row.usage_risks : [];
+        if (!list.length) return "";
+        const items = list
+          .map((item) => {
+            const severity = String(item.severity || "medium").toLowerCase();
+            const cls =
+              severity === "high"
+                ? "risk-high"
+                : severity === "low"
+                  ? "risk-low"
+                  : "risk-medium";
+            const mitigationLabel =
+              lang === "vi" ? "Giảm thiểu" : "Mitigation";
+            return `<li class="concern-item">
+              <div class="concern-meta">
+                <span class="risk-tag ${cls}">${esc(riskSeverityLabel(severity, lang))}</span>
+              </div>
+              <p class="concern-text"><strong>${esc(item.risk || "")}</strong></p>
+              <p class="concern-text muted">${esc(mitigationLabel)}: ${esc(item.mitigation || "")}</p>
+            </li>`;
+          })
+          .join("");
+        const title =
+          lang === "vi"
+            ? "Rủi ro khi khách hàng sử dụng dịch vụ"
+            : "Adoption risks to prepare for";
+        return `<p class="concern-block-title">${esc(title)}</p><ul class="concern-list">${items}</ul>`;
       }
 
       function renderOrgTreeCards(bom, lang) {
@@ -737,6 +826,7 @@
               <p class="role">${esc(row.role)}</p>
               <span class="power">${esc(row.power_level)}</span>
               ${renderEngagementPlays(row, lang)}
+              ${renderUsageRisks(row, lang)}
             </article>`,
                   )
                   .join("");
@@ -962,12 +1052,34 @@
         const enrichP = document.getElementById("ov-enrich");
         if (en) {
           enrichP.hidden = false;
+          const parts = [
+            en.estimated_size,
+            en.business_model,
+            en.industry,
+            en.industry_archetype,
+            en.effective_offering
+              ? (lang === "vi" ? "Phạm vi chào: " : "Offering: ") + en.effective_offering
+              : "",
+          ].filter(Boolean);
           enrichP.textContent =
-            "Inferred from input (server): " +
-            [en.estimated_size, en.business_model, en.industry].filter(Boolean).join(" · ");
+            (lang === "vi" ? "Suy luận server: " : "Inferred (server): ") + parts.join(" · ");
         } else {
           enrichP.hidden = true;
         }
+
+        const metaP = document.getElementById("sales-map-meta");
+        const meta = r.sales_map_meta;
+        if (metaP && meta) {
+          const bits = [
+            meta.offering_scope,
+            meta.industry_archetype,
+            meta.excluded_rationale,
+          ].filter(Boolean);
+          if (bits.length) {
+            metaP.hidden = false;
+            metaP.textContent = bits.join(" · ");
+          } else metaP.hidden = true;
+        } else if (metaP) metaP.hidden = true;
 
         document.getElementById("org-tree-root").innerHTML = renderOrgTreeCards(
           r.business_org_model || { divisions: [] },
@@ -986,13 +1098,19 @@
       document.getElementById("f").addEventListener("submit", async (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
+        const productsRaw = String(fd.get("vendor_products") || "");
+        const vendor_products = productsRaw
+          .split(/\n+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
         const body = {
           domain: fd.get("domain"),
           corporate_initiatives: fd.get("corporate_initiatives"),
           trigger_events: fd.get("trigger_events"),
           tech_stack: fd.get("tech_stack"),
           financial_capacity: fd.get("financial_capacity"),
-          vendor_offering: fd.get("vendor_offering"),
+          vendor_products,
+          vendor_focus_on: fd.get("vendor_focus_on") || "",
           relationship_to_target: fd.get("relationship_to_target"),
           output_language: fd.get("output_language") || "en",
         };

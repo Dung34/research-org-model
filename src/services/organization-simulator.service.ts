@@ -3,6 +3,7 @@ import type { EnrichedCompanyInput } from "../schemas/analyze-company.schema.js"
 import { SimulationOutputSchema } from "../schemas/simulation-output.schema.js";
 import { buildOrgSystemPrompt } from "../prompts/org-simulator-prompts.js";
 import { buildPromptContext } from "./context-builder.js";
+import { archetypeDisplayLabel } from "../prompts/industry-adaptation.js";
 import { deriveOverviewBase, scoreOrgProfile } from "./org-profile.js";
 import { chatCompletionStructured } from "./structured-chat-completion.js";
 
@@ -46,6 +47,14 @@ export async function simulateOrganization(
       domain: base.domain,
       stage: base.stage,
       analyzed_model: base.analyzed_model,
+    },
+    sales_map_meta: {
+      offering_scope:
+        parsed.sales_map_meta?.offering_scope ?? input.effective_offering,
+      industry_archetype:
+        parsed.sales_map_meta?.industry_archetype ??
+        archetypeDisplayLabel(input.industry_archetype),
+      excluded_rationale: parsed.sales_map_meta?.excluded_rationale,
     },
   });
 }

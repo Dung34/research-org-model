@@ -84,5 +84,5 @@ app.post("/api/analyze", async (req, res) => {
 
 const port = Number(process.env.PORT) || 3000;
 app.listen(port, () => {
-  console.log(`Org simulator MVP http://localhost:${port}`);
+  console.log(`Sales map simulator http://localhost:${port}`);
 });
