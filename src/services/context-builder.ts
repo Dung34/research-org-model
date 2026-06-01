@@ -22,7 +22,7 @@ export function buildPromptContext(input: EnrichedCompanyInput): string {
       : "English narrative";
 
   const focusBlock = focusOn
-    ? `- **focus_on**: ${focusOn}\n- **effective_offering** (map + plays center on this): ${effectiveOffering}`
+    ? `- **focus_on**: ${focusOn}\n- **effective_offering** (always bounded by vendor_products): ${effectiveOffering}\n- **focus_rule**: Prioritize this focus only when it is related to vendor_products (use-case, pain point, segment, or capability). If not related, ignore focus_on and use full vendor_products scope.`
     : `- **focus_on**: *(không có — dùng toàn bộ danh sách sản phẩm)*\n- **effective_offering**: ${effectiveOffering}`;
 
   return `

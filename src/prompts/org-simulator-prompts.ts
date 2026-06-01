@@ -22,8 +22,15 @@ ${languageDirective(outputLanguage)}
 **FILTER RULE (mandatory):**
 - Include ONLY departments/roles tied to using, operating, or buying the offering.
 - Exclude HR, Marketing, generic Legal/Finance unless they gate this purchase.
-- If a division has zero relevant roles, omit it entirely.
+- Keep at least 3 divisions overall; if a thin division has no standalone value, merge it into a related division without dropping below 3 divisions.
 - Follow **[INDUSTRY SPECIFIC ADAPTATION]** in the user message — never reuse a generic template org chart.
+
+**FOCUS RULE (mandatory):**
+- \`focus_on\` is a priority lens ONLY within vendor_products scope; it MUST NOT expand scope outside vendor_products.
+- If \`focus_on\` is related to vendor_products (use-case, pain point, segment, or capability), prioritize departments/plays around that focus.
+- If \`focus_on\` is not related to any vendor product, ignore \`focus_on\`, use full vendor_products scope, and explain in \`sales_map_meta.excluded_rationale\`.
+
+**COVERAGE RULE (mandatory):** Return AT LEAST 3 divisions covering these buying lenses: (1) end-user/operations, (2) technical/security gatekeeping, (3) economic/budget ownership.
 
 **company_overview** rules:
 - \`domain\`, \`stage\`, \`analyzed_model\`: copy exactly from "Overview base".
@@ -59,7 +66,7 @@ export function buildOutputQualityContract(outputLanguage: OutputLanguage): stri
 **Language:** ${narrativeLang}. Play \`type\` values: \`opening_message\`, \`proof_collateral\` only.
 
 1. **business_org_model** — filtered **sales map** (division → segment → role):
-   - **Counts (relevant units only):** Enterprise **2–4** divisions, **1–3** segments/division, **1–3** roles/segment. Scale-up: moderate. SME **1–2** divisions, **1–2** segments, **1–2** roles/segment.
+   - **Counts (relevant units only):** Enterprise **3–5** divisions, **1–3** segments/division, **1–3** roles/segment. Scale-up **3–4** divisions. SME **3** divisions, **1–2** segments, **1–2** roles/segment.
    - Total roles typically **6–12** — quality over quantity.
    - Each role: \`engagement_plays\` length **exactly 2** — first \`opening_message\`, second \`proof_collateral\`.
    - Each role: \`usage_risks\` length **1–3** with required keys \`risk\`, \`mitigation\`, \`severity\`.
@@ -81,6 +88,7 @@ export function buildOutputQualityContract(outputLanguage: OutputLanguage): stri
 
 ## Self-check (do not output)
 - Every division has roles that buy/use/operate effective_offering?
+- At least 3 divisions present?
 - Exactly 2 plays per role with correct \`type\` order?
 - Every role has 1–3 usage_risks with concrete mitigation?
 - Industry mandatory roles present per [INDUSTRY SPECIFIC ADAPTATION]?

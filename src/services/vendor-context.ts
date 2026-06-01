@@ -30,9 +30,10 @@ export function deriveEffectiveOffering(
   products: string[],
   focusOn?: string,
 ): string {
+  const base = products.join(" | ");
   const focus = (focusOn ?? "").trim();
-  if (focus) return focus;
-  return products.join(" | ");
+  if (!focus) return base;
+  return `${base} (focus emphasis: ${focus})`;
 }
 
 export function vendorOfferingBlob(input: AnalyzeCompanyInput): string {
